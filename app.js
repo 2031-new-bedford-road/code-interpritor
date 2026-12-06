@@ -217,7 +217,7 @@
 
   function ensurePythonWorker() {
     if (pythonWorker) return;
-    pythonWorker = new Worker("./python-worker.js");
+    pythonWorker = new Worker("./python-worker.js", { type: "module" });
     pythonWorker.onmessage = function (event) {
       const data = event.data || {};
       if (data.type === "ready") {
@@ -248,7 +248,7 @@
       }
     };
     pythonWorker.onerror = function (event) {
-      appendOutput("Python worker error: " + (event.message || "Unknown worker error"), "error");
+      appendOutput("Python worker could not start. Check that your network allows cdn.jsdelivr.net, then reload the page. Details: " + (event.message || "Unknown worker error"), "error");
       setRunning(false);
       setRunState("Python unavailable", "error");
     };
