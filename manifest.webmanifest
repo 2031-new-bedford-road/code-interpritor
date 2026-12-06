@@ -1,0 +1,9 @@
+{
+  "name": "CodeBench — Browser Code Playground",
+  "short_name": "CodeBench",
+  "description": "A local-first JavaScript, Python, and HTML playground.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0c110e",
+  "theme_color": "#101713"
+}
