@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "codebench-shell-v1";
+const CACHE_NAME = "codebench-shell-v2";
 const APP_FILES = ["./", "./index.html", "./styles.css", "./app.js", "./python-worker.js", "./manifest.webmanifest"];
 
 self.addEventListener("install", function (event) {
