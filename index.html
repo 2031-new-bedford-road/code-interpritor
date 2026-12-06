@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101713">
+  <meta name="description" content="A private, browser-only JavaScript, Python, and HTML playground with locally bookmarked sessions.">
+  <title>CodeBench — Browser Code Playground</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="CodeBench home">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span>Code<span class="brand-accent">Bench</span></span>
+      </a>
+      <div class="topbar-right">
+        <span class="local-pill"><span class="live-dot"></span> Runs in your browser</span>
+        <button class="top-action" id="exportBtn" type="button" title="Export your saved sessions">Export</button>
+        <label class="top-action import-action" for="importFile" title="Import saved sessions">Import<input id="importFile" type="file" accept="application/json,.json" hidden></label>
+      </div>
+    </header>
+    <div class="workspace">
+      <aside class="sidebar">
+        <div class="sidebar-heading">
+          <div><div class="overline">YOUR WORKSPACE</div><h1>Sessions</h1></div>
+          <button class="icon-button add-button" id="newSessionBtn" type="button" aria-label="New session" title="New session">+</button>
+        </div>
+        <label class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="sessionSearch" type="search" placeholder="Find a session..." autocomplete="off">
+        </label>
+        <div class="session-list-heading"><span>BOOKMARKED</span><span id="sessionCount">0</span></div>
+        <div id="sessionList" class="session-list" aria-live="polite"></div>
+        <div class="sidebar-bottom">
+          <div class="storage-card">
+            <div class="storage-icon">▣</div>
+            <div><strong>Saved on this device</strong><p>Your bookmarks are private to this browser. Export them to make a backup.</p></div>
+          </div>
+          <div class="sidebar-version">CODEBENCH <span>·</span> LOCAL PLAYGROUND</div>
+        </div>
+      </aside>
+      <main class="main-panel">
+        <div class="main-heading">
+          <div>
+            <div class="overline">CODE PLAYGROUND</div>
+            <h2 id="workspaceTitle">Untitled session</h2>
+            <p class="subheading">Write it. Run it. Keep the sessions you want.</p>
+          </div>
+          <div class="main-actions">
+            <button class="button button-secondary" id="saveBtn" type="button"><span class="bookmark-icon">☆</span> Bookmark session</button>
+            <button class="button button-primary" id="runBtn" type="button"><span class="play-icon">▶</span> Run code <kbd>Ctrl ↵</kbd></button>
+          </div>
+        </div>
+        <div class="language-strip">
+          <div class="language-label">LANGUAGE</div>
+          <div class="language-tabs" role="tablist" aria-label="Choose a language">
+            <button class="language-tab active" type="button" role="tab" aria-selected="true" data-language="javascript"><span class="language-symbol js-symbol">JS</span> JavaScript</button>
+            <button class="language-tab" type="button" role="tab" aria-selected="false" data-language="python"><span class="language-symbol py-symbol">Py</span> Python</button>
+            <button class="language-tab" type="button" role="tab" aria-selected="false" data-language="html"><span class="language-symbol html-symbol">5</span> HTML</button>
+          </div>
+          <div class="language-note" id="languageNote">Browser JavaScript · sandboxed</div>
+        </div>
+        <section class="editor-card" aria-label="Code editor">
+          <div class="editor-toolbar">
+            <div class="file-label"><span class="file-dot"></span><span id="fileName">main.js</span></div>
+            <div class="editor-toolbar-right"><span class="save-indicator" id="saveIndicator">Draft saved locally</span><span class="editor-divider"></span><span>CTRL + ENTER TO RUN</span></div>
+          </div>
+          <textarea id="codeEditor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code editor" wrap="off"></textarea>
+          <div class="editor-status"><span id="lineInfo">1 line</span><span>UTF-8</span><span id="languageStatus">JavaScript</span></div>
+        </section>
+        <section class="results-card" aria-label="Run output">
+          <div class="results-toolbar">
+            <div class="results-title"><span class="terminal-mark">›_</span><span>OUTPUT</span><span class="run-state" id="runState">Ready</span></div>
+            <div class="results-actions"><button class="text-button" id="stopBtn" type="button" disabled>Stop</button><button class="text-button" id="clearBtn" type="button">Clear</button></div>
+          </div>
+          <div class="results-body" id="resultsBody">
+            <div id="outputContent" class="output-content">
+              <div class="empty-output"><span class="empty-terminal">›_</span><strong>Your output will appear here</strong><p>Choose a language, write some code, then press Run code.</p></div>
+            </div>
+            <div class="preview-column" id="previewColumn" hidden>
+              <div class="preview-heading"><span>LIVE PREVIEW</span><span class="preview-indicator">SANDBOXED</span></div>
+              <iframe id="previewFrame" title="HTML and JavaScript preview" sandbox="allow-scripts allow-forms"></iframe>
+            </div>
+          </div>
+        </section>
+        <footer class="main-footer">
+          <span><span class="footer-check">✓</span> No account · No server-side code execution</span>
+          <span>Python uses WebAssembly in your browser. First Python run needs an internet connection to load the runtime.</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+  <dialog id="saveDialog" class="save-dialog">
+    <form id="saveForm">
+      <div class="dialog-kicker">SAVE TO THIS BROWSER</div>
+      <h2>Bookmark this session</h2>
+      <p>Give this code a name so you can open or run it from your session list.</p>
+      <label class="dialog-label" for="sessionTitleInput">SESSION NAME</label>
+      <input id="sessionTitleInput" maxlength="70" required placeholder="My JavaScript project">
+      <div class="dialog-actions"><button class="button button-secondary" id="cancelSaveBtn" type="button">Cancel</button><button class="button button-primary" type="submit">Save bookmark</button></div>
+    </form>
+  </dialog>
+  <noscript><div class="noscript">CodeBench needs JavaScript enabled in your browser.</div></noscript>
+</body>
+</html>
